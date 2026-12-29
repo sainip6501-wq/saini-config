@@ -1,71 +1,51 @@
 {
-  "v": 2,
-  "updated": "2026-12-29T17:41:45.387Z",
-  "proxyBase": "https://saini-proxy.YOUR_SUBDOMAIN.workers.dev",
+  "v": 5,
+  "updated": "2026-12-29T18:20:00Z",
+  "proxyBase": "https://saini-proxy.sainip6501.workers.dev",
   "sources": [
     {
       "id": "nm_1",
-      "name": "Primary Stream A",
-      "status": "degraded",
+      "name": "Aaj Tak HD",
+      "status": "active",
       "weight": 100,
-      "url": "https://cdn.example.com/hls/nm1/master.m3u8",
-      "hdr": {
-        "Referer": "https://cdn.example.com/"
-      },
-      "mirrors": [
-        "nm_2",
-        "atz_1"
-      ],
-      "consecutiveFails": 1,
-      "lastProbe": 1798566105365
+      "url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8",
+      "hdr": {},
+      "mirrors": ["nm_2", "atz_1"],
+      "consecutiveFails": 0,
+      "lastProbe": 1798561800000
     },
     {
       "id": "nm_2",
-      "name": "Mirror Stream A2",
-      "status": "degraded",
-      "weight": 80,
-      "url": "https://mirror2.example.com/hls/nm2/master.m3u8",
-      "hdr": {
-        "Referer": "https://mirror2.example.com/"
-      },
-      "mirrors": [
-        "nm_1",
-        "atz_1"
-      ],
-      "consecutiveFails": 1,
-      "lastProbe": 1798566105373
+      "name": "Aaj Tak Backup",
+      "status": "active",
+      "weight": 85,
+      "url": "https://d1rc86nwwc9fag.cloudfront.net/vglive-sk-791258/master.m3u8",
+      "hdr": {},
+      "mirrors": ["nm_1", "atz_1"],
+      "consecutiveFails": 0,
+      "lastProbe": 1798561800000
     },
     {
       "id": "atz_1",
-      "name": "Primary Stream B",
-      "status": "degraded",
+      "name": "9XM HD",
+      "status": "active",
       "weight": 90,
-      "url": "https://cdn-b.example.com/hls/atz1/index.m3u8",
-      "hdr": {
-        "Referer": "https://cdn-b.example.com/"
-      },
-      "mirrors": [
-        "nm_1",
-        "nm_2"
-      ],
-      "consecutiveFails": 1,
-      "lastProbe": 1798566105380
+      "url": "https://wiselp.wiseplayout.com/9XM/master.m3u8",
+      "hdr": {},
+      "mirrors": ["atz_2", "nm_1"],
+      "consecutiveFails": 0,
+      "lastProbe": 1798561800000
     },
     {
-      "id": "atz_7",
-      "name": "Backup Stream B7",
-      "status": "dead",
-      "weight": 10,
-      "url": "https://legacy-b7.example.com/hls/master.m3u8",
-      "hdr": {
-        "Referer": "https://legacy-b7.example.com/"
-      },
-      "mirrors": [
-        "atz_1",
-        "nm_1"
-      ],
-      "consecutiveFails": 4,
-      "lastProbe": 1798566105387
+      "id": "atz_2",
+      "name": "9X Jalwa HD",
+      "status": "active",
+      "weight": 80,
+      "url": "https://wiselp.wiseplayout.com/9X_Jalwa/master.m3u8",
+      "hdr": {},
+      "mirrors": ["atz_1", "nm_1"],
+      "consecutiveFails": 0,
+      "lastProbe": 1798561800000
     }
   ]
 }
