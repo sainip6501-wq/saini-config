@@ -1,0 +1,38 @@
+name: Auto-Heal Source Probe
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Probe source URLs
+        run: node scripts/probe.mjs
+        env:
+          ALERT_HOOK: ${{ secrets.ALERT_HOOK }}
+
+      - name: Sign updated sources.json with Ed25519
+        run: node scripts/sign.mjs
+        env:
+          SIGN_KEY: ${{ secrets.SIGN_KEY }}
+
+      - name: Commit and push updated config
+        run: |
+          git config user.name "saini-health-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add config/sources.json config/sources.json.sig
+          git diff --cached --quiet || (git commit -m "chore(config): auto health probe & sign" && git push)
