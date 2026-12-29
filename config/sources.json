@@ -1,6 +1,6 @@
 {
-  "v": 5,
-  "updated": "2026-12-29T18:20:00Z",
+  "v": 6,
+  "updated": "2026-12-29T18:22:11.647Z",
   "proxyBase": "https://saini-proxy.sainip6501.workers.dev",
   "sources": [
     {
@@ -10,20 +10,26 @@
       "weight": 100,
       "url": "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8",
       "hdr": {},
-      "mirrors": ["nm_2", "atz_1"],
+      "mirrors": [
+        "nm_2",
+        "atz_1"
+      ],
       "consecutiveFails": 0,
-      "lastProbe": 1798561800000
+      "lastProbe": 1798568530921
     },
     {
       "id": "nm_2",
       "name": "Aaj Tak Backup",
-      "status": "active",
+      "status": "degraded",
       "weight": 85,
       "url": "https://d1rc86nwwc9fag.cloudfront.net/vglive-sk-791258/master.m3u8",
       "hdr": {},
-      "mirrors": ["nm_1", "atz_1"],
-      "consecutiveFails": 0,
-      "lastProbe": 1798561800000
+      "mirrors": [
+        "nm_1",
+        "atz_1"
+      ],
+      "consecutiveFails": 1,
+      "lastProbe": 1798568531129
     },
     {
       "id": "atz_1",
@@ -32,9 +38,12 @@
       "weight": 90,
       "url": "https://wiselp.wiseplayout.com/9XM/master.m3u8",
       "hdr": {},
-      "mirrors": ["atz_2", "nm_1"],
+      "mirrors": [
+        "atz_2",
+        "nm_1"
+      ],
       "consecutiveFails": 0,
-      "lastProbe": 1798561800000
+      "lastProbe": 1798568531458
     },
     {
       "id": "atz_2",
@@ -43,9 +52,12 @@
       "weight": 80,
       "url": "https://wiselp.wiseplayout.com/9X_Jalwa/master.m3u8",
       "hdr": {},
-      "mirrors": ["atz_1", "nm_1"],
+      "mirrors": [
+        "atz_1",
+        "nm_1"
+      ],
       "consecutiveFails": 0,
-      "lastProbe": 1798561800000
+      "lastProbe": 1798568531647
     }
   ]
 }
