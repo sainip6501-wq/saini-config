@@ -1,12 +1,12 @@
 {
-  "v": 1,
-  "updated": "2026-12-29T16:30:00Z",
+  "v": 2,
+  "updated": "2026-12-29T17:41:45.387Z",
   "proxyBase": "https://saini-proxy.YOUR_SUBDOMAIN.workers.dev",
   "sources": [
     {
       "id": "nm_1",
       "name": "Primary Stream A",
-      "status": "active",
+      "status": "degraded",
       "weight": 100,
       "url": "https://cdn.example.com/hls/nm1/master.m3u8",
       "hdr": {
@@ -16,13 +16,13 @@
         "nm_2",
         "atz_1"
       ],
-      "consecutiveFails": 0,
-      "lastProbe": 1798561800000
+      "consecutiveFails": 1,
+      "lastProbe": 1798566105365
     },
     {
       "id": "nm_2",
       "name": "Mirror Stream A2",
-      "status": "active",
+      "status": "degraded",
       "weight": 80,
       "url": "https://mirror2.example.com/hls/nm2/master.m3u8",
       "hdr": {
@@ -32,13 +32,13 @@
         "nm_1",
         "atz_1"
       ],
-      "consecutiveFails": 0,
-      "lastProbe": 1798561800000
+      "consecutiveFails": 1,
+      "lastProbe": 1798566105373
     },
     {
       "id": "atz_1",
       "name": "Primary Stream B",
-      "status": "active",
+      "status": "degraded",
       "weight": 90,
       "url": "https://cdn-b.example.com/hls/atz1/index.m3u8",
       "hdr": {
@@ -48,8 +48,8 @@
         "nm_1",
         "nm_2"
       ],
-      "consecutiveFails": 0,
-      "lastProbe": 1798561800000
+      "consecutiveFails": 1,
+      "lastProbe": 1798566105380
     },
     {
       "id": "atz_7",
@@ -64,8 +64,8 @@
         "atz_1",
         "nm_1"
       ],
-      "consecutiveFails": 3,
-      "lastProbe": 1798561800000
+      "consecutiveFails": 4,
+      "lastProbe": 1798566105387
     }
   ]
 }
